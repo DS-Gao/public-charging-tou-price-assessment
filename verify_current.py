@@ -15,6 +15,17 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def compare_csv(rebuilt, frozen):
+    # str.splitlines removes the operating system's line terminators only.
+    actual = rebuilt.read_text(encoding="utf-8").splitlines()
+    expected = frozen.read_text(encoding="utf-8").splitlines()
+    if len(actual) != len(expected):
+        raise ValueError(f"{frozen.name}: {len(actual)} lines, expected {len(expected)}")
+    for index, (a, b) in enumerate(zip(actual, expected), start=1):
+        if a != b:
+            raise ValueError(f"{frozen.name} line {index}: {a!r}, expected {b!r}")
+
+
 def run(script, *args):
     subprocess.run([sys.executable, "-B", "-I", str(WORK / "scripts" / script), *args], check=True, cwd=ROOT)
 
@@ -30,7 +41,7 @@ def main():
     compared = {}
     for frozen in sorted((ROOT / "evidence/levels").glob("*.csv")):
         rebuilt = qa / "levels" / frozen.name
-        assert sha(rebuilt) == sha(frozen), frozen.name
+        compare_csv(rebuilt, frozen)
         compared[frozen.name] = sha(rebuilt)
     assert len(compared) == 7
     result = json.loads((qa / "display_checks.json").read_text(encoding="utf-8"))
@@ -44,7 +55,7 @@ def main():
         rebuilt = WORK / "delivery/source/Manuscript" / name
         ref = ROOT / "figures/main" / name
         pdf_match[name] = sha(rebuilt) == sha(ref)
-    outcome = {"passed":True,"reproduced_csv_sha256":compared,"table_cells":35,"screening_layers":10,
+    outcome = {"passed":True,"reproduced_csv_sha256":compared,"csv_content_check":"exact lines, independent of line endings","table_cells":35,"screening_layers":10,
                "calendar_totals_match":True,"same_pdf_bytes":pdf_match}
     (qa / "current_verification.json").write_text(json.dumps(outcome,indent=2)+"\n",encoding="utf-8")
     print("PASS: station-month results, 35 table cells, 10 screening layers and calendar counts")
