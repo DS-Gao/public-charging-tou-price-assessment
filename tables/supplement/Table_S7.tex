@@ -1,0 +1,44 @@
+\begin{table}[!htbp]\centering\begin{minipage}{\linewidth}\raggedright
+\caption{Cross-boundary session exclusion diagnostic.}
+\label{tab:appendix-a6}
+\CompactTableBodyStyle
+\PanelTitle{\textbf{Panel A.} Candidate-session accounting}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule Period & Candidate & Fully contained & Excluded & Excluded share \\
+\midrule
+2025-01 & 2,102,683 & 1,454,853 (69.20\%) & 647,830 & 30.80\%\\
+2025-07 & 6,393,176 & 4,808,006 (75.20\%) & 1,585,170 & 24.80\%\\
+Combined & 8,495,859 & 6,262,859 (73.70\%) & 2,233,000 & 26.30\%\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{4pt}
+\PanelTitle{\textbf{Panel B.} Pure-TOU first-boundary risk sets}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrr@{}}
+\toprule Month & Boundary & Preceding segment & Candidate risk-set $N$ & Excluded $N$ & Excluded share \\
+\midrule
+2025-01 & 07:00 & 23:00--07:00 & 556,450 & 17,310 & 3.10\%\\
+2025-01 & 10:00 & 07:00--10:00 & 42,925 & 26,135 & 60.90\%\\
+2025-01 & 13:00 & 10:00--13:00 & 150,757 & 88,709 & 58.80\%\\
+2025-01 & 17:00 & 13:00--17:00 & 575,364 & 133,002 & 23.10\%\\
+2025-01 & 22:00 & 21:00--22:00 & 114,257 & 77,219 & 67.60\%\\
+2025-01 & 23:00 & 22:00--23:00 & 138,545 & 102,673 & 74.10\%\\
+2025-07 & 07:00 & 23:00--07:00 & 1,857,680 & 178,751 & 9.60\%\\
+2025-07 & 10:00 & 07:00--10:00 & 674,803 & 221,597 & 32.80\%\\
+2025-07 & 22:00 & 17:00--22:00 & 1,227,504 & 187,862 & 15.30\%\\
+2025-07 & 23:00 & 22:00--23:00 & 266,153 & 182,090 & 68.40\%\\
+\bottomrule
+\end{tabular*}\par}
+\vspace{4pt}
+\PanelTitle{\textbf{Panel C.} Combined-month observable profile}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Status & Sessions & Duration median [Q1,Q3] min & Energy median [Q1,Q3] kWh \\
+\midrule
+Cross-boundary excluded & 2,233,000 & 55.03 [39.38,95.05] & 27.00 [17.27,39.54]\\
+Fully contained included & 6,262,859 & 38.67 [23.53,53.23] & 22.94 [13.48,34.96]\\
+\bottomrule
+\end{tabular*}\par}
+
+\end{minipage}\end{table}

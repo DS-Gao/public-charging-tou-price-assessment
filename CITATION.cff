@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite these final research materials and the original data sources."
+message: "Please cite the research materials and the two original data sources."
 title: "Do time-of-use tariffs reach public charging prices? Component-resolved evidence from Beijing and Shenzhen"
 type: software
 authors:
@@ -8,9 +8,10 @@ authors:
   - family-names: Hu
     given-names: Junjie
   - family-names: Lee
+    given-names: Kyo-Beum
+  - family-names: Lee
     given-names: Jaeyoung Jay
-version: v1.0
-date-released: 2026-11-26
 repository-code: "https://github.com/DS-Gao/public-charging-tou-price-assessment"
-url: "https://github.com/DS-Gao/public-charging-tou-price-assessment/releases/tag/v1.0"
+url: "https://github.com/DS-Gao/public-charging-tou-price-assessment"
 license: MIT
+

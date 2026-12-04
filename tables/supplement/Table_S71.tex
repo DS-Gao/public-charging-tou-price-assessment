@@ -1,0 +1,21 @@
+\begin{table}[!htbp]\centering
+\begin{minipage}{\linewidth}\raggedright\CompactTableBodyStyle
+\setlength{\tabcolsep}{2pt}
+\caption{Coverage under joint reconstruction and the paired interval-method comparison.}\label{tab:syn-app-joint}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedright\arraybackslash}p{\dimexpr\textwidth/100*39-8\tabcolsep/5\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*9-8\tabcolsep/5\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*17-8\tabcolsep/5\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*16-8\tabcolsep/5\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*19-8\tabcolsep/5\relax}@{}}
+\toprule
+Process or method & Outer $N$ & \multicolumn{3}{c}{Coverage (\%)}\\
+ &  & Joint $A$ target & $F_{\mathrm{IQR}}$ & Median absolute amount\\
+\midrule
+\multicolumn{5}{@{}l}{\textbf{Panel A.} Joint reconstruction experiment: 1,000 outer samples}\\[3pt]
+Oracle / concentrated plug-in & 1,000 & 93.20 & 97.60 & 95.20\\
+Transaction-level heterogeneous plug-in & 1,000 & 93.50 & 96.20 & 2.40\\
+Date-shared heterogeneous plug-in & 1,000 & 93.60 & 75.70 & 0.00 (0/1,000)\\
+\midrule\multicolumn{5}{@{}l}{\textbf{Panel B.} Paired candidate comparison: 500 outer samples}\\[3pt]
+Date-shared direct bootstrap (candidate) & 500 & -- & 76.20 & 0.00 (0/500)\\
+Date-shared daily-center bootstrap (candidate) & 500 & -- & 85.20 & 0.00 (0/500)\\
+Date-shared sign/CDF envelope (candidate) & 500 & 100.00 & 100.00 & 100.00\\
+\bottomrule
+\end{tabular*}
+
+\end{minipage}\end{table}

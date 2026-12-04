@@ -1,77 +1,43 @@
 # Do time-of-use tariffs reach public charging prices? Component-resolved evidence from Beijing and Shenzhen
 
-Dongsheng Gao · Junjie Hu · Jaeyoung Jay Lee
+Dongsheng Gao, Junjie Hu, Kyo-Beum Lee and Jaeyoung Jay Lee
 
-Version **v1.0**, dated **2026-11-26**. Research materials: https://github.com/DS-Gao/public-charging-tou-price-assessment/releases/tag/v1.0
+These materials accompany a comparison of scheduled electricity-price changes with total public-charging prices in Beijing and Shenzhen. The exhibit index covers 17 main-text and appendix exhibits and 81 supplementary exhibits. Each entry links a figure or table to its inputs, statistical definitions or study design. [Exhibit index](CLAIMS_TO_FILES.csv)
 
-The study compares electricity, service and total-price changes at adjoining time-of-use periods. Beijing transaction records and Shenzhen published prices provide separate applications. The paper evaluates direction, monetary discrepancies, historical component information and the comparisons represented under each support rule.
+## Using the materials
 
-## Data sources and licenses
+The repository contains the figure PDFs, typeset table sources, two sets of Python requirements and the analysis entry points. For a self-contained copy with the derived data, select the research materials archive named `Public_Charging_TOU_Research_Materials.zip` and its SHA-256 file from the repository releases. Verify the archive against the accompanying checksum, extract it into an empty directory, and run the commands below from the extracted root. [Repository releases](https://github.com/DS-Gao/public-charging-tou-price-assessment/releases)
 
-Obtain Beijing transactions and infrastructure from Figshare version 2, https://doi.org/10.6084/m9.figshare.31952289.v2 (CC BY 4.0), and UrbanEV station prices from Dryad, https://doi.org/10.5061/dryad.np5hqc04z, version released 4 February 2026 (CC0). `DATA_SOURCES.md` identifies the source files and access instructions. Complete original data archives and transaction records are not redistributed. Bundled files are derived observations, selected illustrative records, saved resamples and simulation outputs. Code and documentation use MIT, and data retain their source attribution and licenses.
+| Directory in the archive | Contents |
+| --- | --- |
+| `figures/` and `tables/` | Article figure PDFs and table displays, indexed under `main` and `supplement` |
+| `data/current/`, `data/diagnostics/`, `data/masking_mean/` | Component prices, local and historical comparisons, diagnostic summaries and simulated masking draws |
+| `inputs/`, `legacy/`, `reference/` | Derived endpoints, supporting analysis code, station frames and reference or sensitivity results |
+| `evidence/` | Calendar coverage, fixed membership, energy weights, service-fee levels, calibration and exhibit data |
+| `display_reproduction/` | Software and frozen inputs for the station-month fee comparison, price-construction table and monitoring lists |
 
-## Installation and verification
+## Verification
 
-Use Python 3.12 in a new virtual environment. From the package root:
+Use Python 3.12 and two separate environments for the published numerical routines and the figures. Windows PowerShell commands follow. On macOS or Linux use `.venv-core/bin/python` and `.venv-figures/bin/python`.
 
-```sh
-python -m venv .venv
-# Windows PowerShell: .venv/Scripts/Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/verify_release.py
-python scripts/verify_final_claims.py
-python -m unittest discover -s tests -v
+```powershell
+python -m venv .venv-core
+.venv-core/Scripts/python -m pip install -r requirements-lock.txt
+.venv-core/Scripts/python -B -I code/verify_package.py
+python -m venv .venv-figures
+.venv-figures/Scripts/python -m pip install -r requirements-displays.txt
+.venv-figures/Scripts/python -B -I verify_current.py
 ```
 
-All three verification commands must exit 0. The first checks file hashes and Python syntax. The second checks 30 declared scientific and consistency conditions, including all indexed source files being present. The four unit tests cover numerical contracts for weights, missingness and reconstruction. These checks do not rerun all raw-data reconstruction, bootstrap or simulation experiments.
+The core check validates the file manifest and recomputes component identities, direction and amount statistics, historical errors, station-bootstrap intervals, Shenzhen boundary results and masking summaries from the bundled derivatives. It writes `validation_report.json`. The second command reproduces the station-month fee analysis, all 35 numerical entries in Table 4, the ten monitoring-list overlaps and the two updated figures. It checks calendar counts and produces `display_reproduction/qa/current_verification.json`. Both commands exit with status zero on success. The figure check records bytewise PDF agreement with the supplied figures. Font libraries can affect PDF bytes across platforms.
 
-## Reproduction routes
+Readers with the original Beijing data can additionally run `calendar_reproduction/scripts/check_boundary.py` with the core Python environment and `--raw-dir` pointing to the directory containing both source Parquet files. The script checks the source hashes before reconstructing calendar counts. The corresponding reference values are in `evidence/calendar/`. The daily plots select dates in the calendar month of each file.
 
-Use new output directories outside the package:
+## Reading the new displays
 
-```sh
-python run.py core --output ../core_results --bootstrap saved
-python run.py distribution --output ../distribution_results
-python analysis/phase_a/scripts/run_phase_a.py --output ../paired_results
-python scripts/verify_paired_outputs.py --repeat ../paired_results
-python scripts/render_paper_figures.py --output ../paper_figures
-```
+Table 4 compares seven price constructions. Direction retention divides the number of direction-retaining comparisons by the electricity-qualified count. The large-discrepancy share uses the direction-retaining population. Figure 5(d) displays the empirical distributions of July station-month service fees, with equal weight for each station. Figure 6 shows how many comparisons selected by the electricity list also enter the total-price list in each of the ten Beijing layers. Its label denominator is the number selected by electricity on the locally supported population.
 
-The core route recalculates local comparisons from derived observations and reaggregates saved resamples. The distribution route reconstructs supported population summaries, masks and input comparisons. The paired route reproduces the conditional station-cluster inference using the supplied historical and evaluation inputs. The display entry point redraws Figures 3–6 from fixed data and exports the other finalized vector assets. Figure 1 is copied from the author-provided artwork. No statistical estimation is performed by this display command. Original statistical script filenames are preserved. Raw reconstruction requires separately obtained source records and the paths described in `DATA_SOURCES.md`. These routes are distinct from the three quick verification commands.
+## Data access and use
 
-## Directory guide
+The Beijing transaction and infrastructure data are available from Figshare under CC BY 4.0. The UrbanEV station observations are available from Dryad under CC0. The data-source guide gives the dataset versions, source credits, access instructions and terms for derived data. The software carries the MIT license. [Data sources and terms](DATA_SOURCES.md) · [Software license](LICENSE)
 
-| Path | Contents |
-|---|---|
-| `figures/` | Eleven main and nine supplementary figures |
-| `data/derived/`, `data/reference/`, `data/additions/` | Derived observations, scientific diagnostics, saved estimates and resamples |
-| `analysis/phase_a/` | Conditional paired-inference inputs, implementation and results |
-| `src/`, `scripts/`, `config/`, `tests/` | Statistical implementation, reproduction commands, settings and tests |
-| `evidence/` | Reconstruction and distributional simulation results used by the paper |
-| `CLAIMS_TO_FILES.csv` | Sources and selectors for numerical claims, table rows, figures and prose |
-| `MAIN_OBJECT_SOURCES.csv` | Tables 1–10, A.1 and B.1, and Figures 1–11 |
-| `SUPPLEMENTARY_OBJECT_SOURCES.csv` | Tables S1–S26 and Figures S1–S9 |
-| `analysis/phase_a/task1`, `task2`, `task5`, `references/` | Paired station-cluster intervals, support groups, price-operator comparisons and inputs for Section 4 and Sections S3–S4 |
-| `data/additions/phase_a/` | Saved paired-inference and activity-weighting summaries for Section 4 |
-| `data/additions/batch1/task1`, `task2`, `task3` | Station coverage, January recording and charger-field diagnostics for Sections 2.1, 3.3 and S1–S4 |
-| `data/additions/batch1/task5` | Shenzhen noon comparisons and complete-day fixed-total classification for Section 3.2 and Section S6 |
-| `data/additions/batch2/taskA` | Coverage, January price checks and population-weight decomposition for Sections 4–5 and S1, S4–S5 |
-| `data/additions/batch2/taskB`, `taskC`, `taskD` | Station profiles, other-station calibrations and Shenzhen daily menus for Sections 3–4 and S2, S4, S6 |
-| `data/additions/targeted/` | Price-construction and device-field diagnostics for Sections 2–3 and S3–S4 |
-| `data/reference/historical/` | Saved boundary distributions, pairing references, support diagnostics and simulation summaries for Sections 3–5 and S1–S7 |
-| `data/reference/prices/`, `crosswindow/`, `application/`, `external/`, `masking/` | Date/charger constructions, historical-input errors, monitoring selection, illustrative Shenzhen records and masking results |
-| `evidence/analysis_evidence/r423_audits/` | Aggregation-target and grid-support sensitivities for Sections S4.5 and S6.1 |
-| `evidence/public_reference/` | Supporting saved results used by the indexed comparisons |
-| `config/`, `examples/`, `tests/`, `.github/` | Analysis settings, minimal usage examples, numerical-contract tests and automated verification |
-
-
-Readers should start with `run.py` and `CLAIMS_TO_FILES.csv`, then follow a section, table or figure locator to its package-relative sources and selector. Directory names preserve the names assigned during processing because the frozen implementation reads those paths. Their scientific roles are given above. Continued table parts share one printed number. Selected trace values describe their stated periods, while monthly contrasts use the paired-date construction. `CITATION.cff` supplies the author, title and version metadata. Cite the original datasets separately.
-
-The downloadable `Public_Charging_Final_Evidence_v1.0.zip` is a self-contained copy of these materials. `Public_Charging_Final_Evidence_v1.0_SHA256.txt` verifies the archive. No earlier research package is required.
-
-Input reconciliation tables required by the frozen implementation remain available. Implementation filenames and embedded source identifiers are preserved.
-
-## Article
-
-These materials support Dongsheng Gao, Junjie Hu and Jaeyoung Jay Lee, “Do time-of-use tariffs reach public charging prices? Component-resolved evidence from Beijing and Shenzhen.” Manuscript under review.

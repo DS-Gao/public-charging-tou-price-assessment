@@ -1,0 +1,12 @@
+\begin{table}[H]\centering\begin{minipage}{\textwidth}\raggedright\TableBodyStyle
+\caption{Quantile conventions by analytical task.}\label{tab:quantile-conventions}
+\begin{tabularx}{\linewidth}{@{}XX@{}}\toprule
+Task and statistic & Convention\\\midrule
+Cross-station summaries of VWAP contrasts under ST & Type-7 sample quantile with station copies in cluster draws.\\
+Transaction and energy weighted medians and IQRs & Equation~\ref{eq:weighted-quantile}.\\
+
+Four hybrid distributions in the decomposition & Equation~\ref{eq:weighted-quantile} for every hybrid, including ST.\\
+Cross-window absolute-error P90, including ST & Equation~\ref{eq:weighted-quantile} at $\gamma=0.9$.\\
+Session-median sensitivity & Median of the eligible session unit-price distribution.\\\bottomrule
+\end{tabularx}
+\end{minipage}\end{table}

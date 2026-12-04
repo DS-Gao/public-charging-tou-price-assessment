@@ -18,7 +18,7 @@ Han Li, Haohao Qu, Xiaojun Tan, Linlin You, Rui Zhu and Wenqi Fan. **Urbanev: An
 
 Metadata: https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.np5hqc04z
 
-The included UrbanEV panel and selected trace records derive from public station price observations. The trace is a station-level price example, not an individual charging-session record. The complete UrbanEV archive is not bundled. Saved masking draws support reaggregation; the public workflow does not regenerate the original full masking experiment.
+The included UrbanEV panel and selected trace records derive from public station price observations. The trace is a station-level price example, not an individual charging-session record. The complete UrbanEV archive is not bundled. Saved arithmetic daily endpoints, the complete reference tensor, masking code and individual draws support reproduction of the arithmetic-mean masking experiment. Aggregated charger-date fee/energy sums support the date and charger sensitivities without distributing individual sessions.
 
 ## Scope of permissions
 

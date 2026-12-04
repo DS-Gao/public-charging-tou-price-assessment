@@ -1,0 +1,58 @@
+\begin{table}[!htbp]\centering
+\begin{minipage}{\linewidth}\raggedright\CompactTableBodyStyle
+\setlength{\tabcolsep}{2pt}
+\caption{Sensitivity of Shenzhen results to thresholds, paired days and daily grid completeness.}
+\label{tab:revision-threshold-sensitivity}
+\label{tab:urban-sensitivity}
+\label{tab:r423-grid}
+\PanelTitle{\textbf{Panel A.} Electricity, total-direction and amount thresholds}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+\toprule
+Factor & Value & $A$ & $R$ & $H$ & $C$ &
+\multicolumn{3}{c}{Total outcome in $R$} &
+\multicolumn{3}{c}{Signed $D_{30}$ in $H$}\\
+\cmidrule(lr){7-9}\cmidrule(lr){10-12}
+ &  &  &  &  &  & Ret. & Neu. & Rev. & Neg. & Near & Pos.\\
+\midrule
+Electricity qualification & 0.0050 & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,301 & 39 & 37\\
+Electricity qualification & 0.0100 & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,301 & 39 & 37\\
+Electricity qualification & 0.0200 & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,301 & 39 & 37\\
+Total direction & 0.0200 & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,677 & 1,867 & 1,301 & 39 & 37\\
+Total direction & 0.0300 & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,301 & 39 & 37\\
+Total direction & 0.0500 & 49,369 & 4,921 & 1,371 & 48,180 & 1,371 & 1,686 & 1,864 & 1,295 & 39 & 37\\
+Amount (fixed $H$) & 0.60 RMB & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,303 & 37 & 37\\
+Amount (fixed $H$) & 0.90 RMB & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,301 & 39 & 37\\
+Amount (fixed $H$) & 1.50 RMB & 49,369 & 4,921 & 1,377 & 48,180 & 1,377 & 1,678 & 1,866 & 1,280 & 61 & 36\\
+\bottomrule
+\end{tabular*}
+\par}
+\PanelTitle{\textbf{Panel B.} Minimum paired days and zero-valued components}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Specification & \shortstack[r]{Min.\\days} & $A$ & $R$ & $H$ & $H/R$ & \shortstack[r]{$|D_{30}|$\\$>0.90$ in $H$} \\
+\midrule
+Include zero-valued components & 5 & 49,497 & 4,970 & 1,398 & 28.13\% & 97.21\%\\
+Include zero-valued components & 10 & 49,369 & 4,921 & 1,377 & 27.98\% & 97.17\%\\
+Include zero-valued components & 20 & 48,630 & 4,724 & 1,313 & 27.79\% & 97.03\%\\
+Exclude $E=0$ or $S=0$ & 5 & 48,915 & 4,957 & 1,398 & 28.20\% & 97.21\%\\
+Exclude $E=0$ or $S=0$ & 10 & 48,794 & 4,908 & 1,377 & 28.06\% & 97.17\%\\
+Exclude $E=0$ or $S=0$ & 20 & 48,061 & 4,713 & 1,311 & 27.82\% & 97.03\%\\
+Exclude $E=0$ & 5 & 49,485 & 4,970 & 1,398 & 28.13\% & 97.21\%\\
+Exclude $E=0$ & 10 & 49,357 & 4,921 & 1,377 & 27.98\% & 97.17\%\\
+Exclude $E=0$ & 20 & 48,618 & 4,724 & 1,313 & 27.79\% & 97.03\%\\
+\bottomrule
+\end{tabular*}
+\par}
+\PanelTitle{\textbf{Panel C.} Daily interval grid completeness}
+{\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*8-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*14-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*14-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*14-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*11-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*10-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*8-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*8-16\tabcolsep/9\relax}>{\raggedleft\arraybackslash}p{\dimexpr\textwidth/100*13-16\tabcolsep/9\relax}@{}}\toprule
+Grid rule & \shortstack[r]{Valid daily\\intervals} & \shortstack[r]{Site-days:\\any interval} & \shortstack[r]{Site-days:\\all nine} & $A$ & Stations & $R$ & $H$ & $H/R$\\\midrule
+70.00\% & 2,101,954 & 239,550 & 223,313 & 49,371 & 1,541 & 4,921 & 1,377 & 27.98\%\\
+80.00\% & 2,099,086 & 237,688 & 222,814 & 49,369 & 1,541 & 4,921 & 1,377 & 27.98\%\\
+90.00\% & 2,098,665 & 237,612 & 222,706 & 49,368 & 1,541 & 4,920 & 1,377 & 27.99\%\\
+\bottomrule\end{tabular*}
+\par}
+
+\end{minipage}\end{table}

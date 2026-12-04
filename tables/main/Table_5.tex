@@ -1,0 +1,23 @@
+\begin{table}[!htbp]\centering\CompactTableBodyStyle\setlength{\tabcolsep}{3pt}
+\caption{July historical-input errors and paired reductions.}\label{tab:history}
+\PanelTitle{Panel A. Mean absolute error}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule
+Input or calibration & Comparisons & MAE & 95\% interval (RMB/kWh)\\\midrule
+E & 4,886 & 0.041067 & [0.038407, 0.043610]\\
+E+S & 4,886 & 0.014228 & [0.012813, 0.015762]\\
+CAL & 4,886 & 0.041060 & [0.038402, 0.043603]\\
+Site type & 4,886 & 0.040885 & [0.038262, 0.043410]\\
+Transaction volume & 4,886 & 0.041036 & [0.038395, 0.043560]\\
+Charger power & 4,885 & 0.040974 & [0.038350, 0.043486]\\
+Linear & 4,886 & 0.044866 & [0.042474, 0.047258]\\
+\bottomrule\end{tabular*}
+\PanelTitle{Panel B. Paired reduction relative to E}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Input or calibration & Reduction & 95\% interval (RMB/kWh)\\\midrule
+E+S & 0.026839 & [0.024543, 0.029124]\\
+CAL & 0.0000067 & [-0.0000018, 0.0000157]\\
+Site type & 0.0001821 & [-0.0000004, 0.0003468]\\
+Transaction volume & 0.0000304 & [-0.0000267, 0.0000893]\\
+Charger power & 0.0001023 & [0.0000219, 0.0001732]\\
+Linear & -0.0037994 & [-0.0044433, -0.0032078]\\
+\bottomrule\end{tabular*}\end{table}
